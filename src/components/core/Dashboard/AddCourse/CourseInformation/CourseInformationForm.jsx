@@ -218,22 +218,24 @@ export default function CourseInformationForm() {
         <label className="text-sm text-richblack-5" htmlFor="courseCategory">
           Course Category <sup className="text-pink-200">*</sup>
         </label>
-        <select
-          id="courseCategory"
-          defaultValue=""
-          {...register("courseCategory", { required: true })}
-          className="form-style w-full cursor-pointer"
-        >
-          <option value="" disabled>
-            Choose a Category
-          </option>
-          {!loading &&
-            courseCategories?.map((category, indx) => (
-              <option key={indx} value={category?._id}>
-                {category?.name}
-              </option>
-            ))}
-        </select>
+       <select
+    id="courseCategory"
+  defaultValue=""
+  {...register("courseCategory", { required: true })}
+  className="form-style w-full cursor-pointer"
+>
+  <option value="" disabled>
+    Choose a Category
+  </option>
+
+  {!loading &&
+    courseCategories.map((category, indx) => (
+      <option key={indx} value={category?._id || category?.id}>
+        {category?.name}
+      </option>
+    ))}
+</select>
+
         {errors.courseCategory && (
           <span className="ml-2 text-xs tracking-wide text-pink-200">
             Course Category is required

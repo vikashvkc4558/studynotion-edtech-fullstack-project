@@ -14,17 +14,22 @@ export default function RequirementsField({
   const [requirementsList, setRequirementsList] = useState([])
 
   useEffect(() => {
-    if (editCourse) {
-      setRequirementsList(course?.instructions)
-    }
-    register(name, { required: true, validate: (value) => value.length > 0 })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  if (editCourse) {
+    setRequirementsList(course?.instructions || [])
+  }
 
-  useEffect(() => {
-    setValue(name, requirementsList)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [requirementsList])
+  register(name, {
+    required: true,
+    validate: (value) => Array.isArray(value) && value.length > 0,
+  })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [])
+
+useEffect(() => {
+  setValue(name, requirementsList, { shouldValidate: true })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [requirementsList])
+
 
   const handleAddRequirement = () => {
     if (requirement) {

@@ -1,6 +1,6 @@
 const User = require("../models/User")
 const mailSender = require("../utils/mailSender")
-const bcrypt = require("bcryptjs"); // replace bcrypt with bcryptjs
+const bcrypt = require("bcrypt"); // replace bcrypt with bcryptjs
 const crypto = require("crypto")
 exports.resetPasswordToken = async (req, res) => {
   try {

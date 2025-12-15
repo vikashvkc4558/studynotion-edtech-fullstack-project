@@ -244,3 +244,15 @@ details > summary::-webkit-details-marker {
 .section_heading {
   @apply text-2xl font-bold text-richblack-5 lg:text-4xl;
 }
+/* Add this to your main CSS file (e.g., App.css) */
+.review-slider-container .swiper-wrapper {
+  /* Forces flex layout and ensures items are aligned correctly */
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+/* Ensure individual slides are displayed correctly */
+.review-slider-container .swiper-slide {
+  /* Allows Swiper to dictate the width based on slidesPerView */
+  width: auto !important; 
+}

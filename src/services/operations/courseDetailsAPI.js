@@ -67,21 +67,20 @@ export const fetchCourseDetails = async (courseId) => {
 
 // fetching the available course categories
 export const fetchCourseCategories = async () => {
+  let result = []
   try {
     const response = await apiConnector("GET", COURSE_CATEGORIES_API)
-    console.log("FULL CATEGORY RESPONSE:", JSON.stringify(response, null, 2))
-
-    return response.data?.data ||
-           response.data?.categories ||
-           response.data?.allCategories ||
-           []
-  } catch (err) {
-    console.log("ERROR:", err)
-    return []
+    console.log("COURSE_CATEGORIES_API API RESPONSE............", response)
+    if (!response?.data?.success) {
+      throw new Error("Could Not Fetch Course Categories")
+    }
+    result = response?.data?.data
+  } catch (error) {
+    console.log("COURSE_CATEGORY_API API ERROR............", error)
+    toast.error(error.message)
   }
+  return result
 }
-
-
 
 // add the course details
 export const addCourseDetails = async (data, token) => {
