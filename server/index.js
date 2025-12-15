@@ -26,11 +26,15 @@ database.connect();
 app.use(express.json());
 app.use(cookieParser());
 app.use(
-	cors({
-		origin: "http://localhost:3000",
-		credentials: true,
-	})
+  cors({
+    origin: [
+      "https://studynotion-edtech-frontend-1z3rc1cw7.vercel.app",
+      "https://studynotion-edtech-frontend-rouge.vercel.app",
+    ],
+    credentials: true,
+  })
 );
+
 app.use(
 	fileUpload({
 		useTempFiles: true,
